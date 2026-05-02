@@ -1,4 +1,4 @@
-// Load environment variables FIRST before anything else
+// Load environment variables - try dotenv for local dev, Vercel injects them in production
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load .env file from backend directory (parent of src) - MUST BE FIRST!
+// Load .env file from backend directory (parent of src) - for local development
 const envPath = path.resolve(__dirname, '..', '.env');
 dotenv.config({ path: envPath });
 
@@ -137,18 +137,39 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ message: 'Internal server error.' });
 });
 
-const startServer = async () => {
+// Initialize database connection
+let dbInitialized = false;
+const initializeDatabase = async () => {
+  if (dbInitialized) return;
   try {
     await connectDatabase();
     await seedDatabase();
-
-    app.listen(port, () => {
-      console.log(`\n🚀 Backend running on http://localhost:${port}`);
-    });
+    dbInitialized = true;
+    console.log('Database initialized successfully');
   } catch (error) {
-    console.error('Failed to start backend:', error);
-    process.exit(1);
+    console.error('Failed to initialize database:', error);
+    throw error;
   }
 };
 
-startServer();
+// For local development, start the server
+if (process.env.NODE_ENV !== 'production') {
+  const startServer = async () => {
+    try {
+      await initializeDatabase();
+      app.listen(port, () => {
+        console.log(`\n🚀 Backend running on http://localhost:${port}`);
+      });
+    } catch (error) {
+      console.error('Failed to start backend:', error);
+      process.exit(1);
+    }
+  };
+  startServer();
+}
+
+// For Vercel serverless, export the app and initialize on first request
+export default async (req, res) => {
+  await initializeDatabase();
+  return app(req, res);
+};
