@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Professional University Design System */
+    --background: 210 40% 98%; /* #F9FAFB */
+    --foreground: 220 13% 9%; /* #111827 */
+
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 220 13% 9%; /* #111827 */
+
+    --popover: 0 0% 100%; /* #FFFFFF */
+    --popover-foreground: 220 13% 9%; /* #111827 */
+
+    /* Professional Blue Primary */
+    --primary: 217 71% 27%; /* #1E3A8A */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+    /* Light Gray Secondary */
+    --secondary: 210 40% 96%; /* Light gray background */
+    --secondary-foreground: 220 13% 9%; /* #111827 */
+
+    --muted: 210 40% 96%; /* Light gray */
+    --muted-foreground: 220 9% 46%; /* #6B7280 */
+
+    --accent: 217 71% 27%; /* #1E3A8A */
+    --accent-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive-foreground: 0 0% 100%; /* #FFFFFF */
+
+    --border: 210 40% 91%; /* #E5E7EB */
+    --input: 210 40% 91%; /* #E5E7EB */
+    --ring: 217 71% 27%; /* #1E3A8A */
+
+    --radius: 0.75rem;
+
+    /* Professional Status Colors */
+    --coral: 217 71% 27%; /* Using primary blue instead */
+    --coral-light: 217 71% 95%;
+    --teal: 217 71% 27%; /* Using primary blue instead */
+    --teal-light: 217 71% 95%;
+    --success: 142 71% 45%; /* #10B981 */
+    --success-light: 142 71% 95%;
+    --warning: 36 77% 49%; /* #F59E0B */
+    --warning-light: 36 77% 95%;
+    --danger: 0 84% 60%; /* #EF4444 */
+    --danger-light: 0 84% 95%;
+
+    /* Availability Status */
+    --status-enough: 142 71% 45%; /* #10B981 */
+    --status-limited: 36 77% 49%; /* #F59E0B */
+    --status-sold-out: 0 84% 60%; /* #EF4444 */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 13% 9% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 13% 9% / 0.08), 0 2px 4px -2px hsl(220 13% 9% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(220 13% 9% / 0.1), 0 4px 6px -4px hsl(220 13% 9% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(220 13% 9% / 0.1), 0 8px 10px -6px hsl(220 13% 9% / 0.05);
+    --shadow-glow: 0 0 40px -10px hsl(var(--primary) / 0.4);
+
+    /* Professional Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 71% 27%), hsl(217 71% 37%));
+    --gradient-secondary: linear-gradient(135deg, hsl(210 40% 96%), hsl(210 40% 91%));
+    --gradient-hero: linear-gradient(135deg, hsl(217 71% 27% / 0.05), hsl(210 40% 96% / 0.05));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 40% 98%));
+
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 217 71% 27%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 220 13% 9%;
+    --sidebar-border: 210 40% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 13% 9%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 13% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 13% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 71% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 13% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 13% 18%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 217 71% 47%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 217 71% 47%;
+
+    --coral-light: 217 71% 15%;
+    --teal-light: 217 71% 15%;
+    --success-light: 142 71% 15%;
+    --warning-light: 36 77% 15%;
+    --danger-light: 0 84% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 shadow-lg;
+  }
+
+  .status-badge-enough {
+    @apply bg-success-light text-success font-medium;
+  }
+
+  .status-badge-limited {
+    @apply bg-warning-light text-warning font-medium;
+  }
+
+  .status-badge-sold-out {
+    @apply bg-danger-light text-danger font-medium;
+  }
+
+  .btn-glow {
+    @apply relative overflow-hidden;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(45deg, transparent 30%, hsl(0 0% 100% / 0.2) 50%, transparent 70%);
+  }
+
+  .btn-glow:hover::before {
+    @apply opacity-100;
+    animation: shimmer 0.6s ease-out;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .tab-active {
+    @apply relative;
+  }
+
+  .tab-active::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 right-0 h-0.5 bg-primary rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-secondary {
+    background-image: var(--gradient-secondary);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
