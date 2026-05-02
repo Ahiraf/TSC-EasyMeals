@@ -7,8 +7,18 @@ let activeApiBaseUrl: string | null = null;
 
 const unique = <T>(items: T[]) => Array.from(new Set(items));
 
+const isAbsoluteUrl = (url: string) => url.startsWith('http://') || url.startsWith('https://');
+
 const buildApiBaseCandidates = () => {
   const configured = API_BASE_URL;
+
+  // In production, VITE_API_BASE_URL is a full URL (e.g., https://backend.onrender.com/api)
+  // No need for localhost fallbacks
+  if (isAbsoluteUrl(configured) && typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    return [configured];
+  }
+
+  // Local development: try multiple candidates
   const candidates = [configured];
 
   candidates.push(configured.replace('://localhost', '://127.0.0.1'));
