@@ -60,7 +60,19 @@ const getOrderLabel = (orderType) => {
 };
 
 const getBackendBaseUrl = (req) => {
-  const backendUrl = process.env.BACKEND_URL?.trim() || `${req.protocol}://${req.get('host')}`;
+  // For Vercel deployment, construct the URL from the request
+  let backendUrl = process.env.BACKEND_URL?.trim();
+  
+  if (!backendUrl) {
+    // Auto-detect the backend URL from the request
+    const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+    const host = req.headers['x-forwarded-host'] || req.headers.host || req.get('host');
+    backendUrl = `${protocol}://${host}`;
+  }
+  
+  // Ensure the URL doesn't end with a slash
+  backendUrl = backendUrl.replace(/\/+$/, '');
+  
   console.log('🌐 Backend Base URL:', backendUrl);
   return backendUrl;
 };
