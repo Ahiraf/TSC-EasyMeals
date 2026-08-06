@@ -36,7 +36,7 @@ console.log('   BACKEND_URL:', process.env.BACKEND_URL);
 console.log('');
 
 const app = express();
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 5001;
 const frontendOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173,http://127.0.0.1:5173')
   .split(',')
   .map((origin) => origin.trim())
@@ -142,8 +142,8 @@ const startServer = async () => {
     await connectDatabase();
     await seedDatabase();
 
-    app.listen(port, () => {
-      console.log(`\n🚀 Backend running on http://localhost:${port}`);
+    app.listen(port, '0.0.0.0', () => {
+      console.log(`\n🚀 Backend running on http://0.0.0.0:${port}`);
     });
   } catch (error) {
     console.error('Failed to start backend:', error);
